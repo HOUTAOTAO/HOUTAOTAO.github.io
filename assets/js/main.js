@@ -43,6 +43,24 @@
     items.forEach(function (el) { el.classList.add("in"); });
   }, 1000);
 
+
+  // ---------- 移动端「查看结果」浮动按钮 ----------
+  var fab = document.getElementById("fab-result");
+  var resultArea = document.getElementById("result-area");
+  if (fab && resultArea) {
+    var syncFab = function () {
+      var r = resultArea.getBoundingClientRect();
+      var reached = r.top < window.innerHeight * 0.55;
+      fab.classList.toggle("show", !reached);
+    };
+    window.addEventListener("scroll", syncFab, { passive: true });
+    window.addEventListener("resize", syncFab);
+    fab.addEventListener("click", function () {
+      resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    syncFab();
+  }
+
   // year
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = String(new Date().getFullYear());
