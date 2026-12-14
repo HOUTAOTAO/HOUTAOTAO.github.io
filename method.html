@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>计算口径与假设 · 液冷方案仿真器</title>
+<meta name="description" content="仿真器用到的全部公式、经验系数、选型规则与已知局限，便于核对结果、也便于工程团队替换为自有数据。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="container">
+    <div class="note" data-lang-show="en" style="margin-bottom:28px">
+      This reference page is currently Chinese only. The simulator and navigation are bilingual —
+      <a href="index.html">open the sizer</a> for the English workflow.
+    </div>
+  <span data-i18n="top.left">液冷方案仿真器 · 参数化方案框架生成</span>
+  <span data-i18n="top.right">输出为工程估算，非正式设计</span>
+</div></div>
+
+<header class="nav"><div class="container">
+  <a class="brand" href="index.html">
+    <span class="mark">LC</span>
+    <span><span>液冷方案仿真器</span><small>LIQUID COOLING SIZER</small></span>
+  </a>
+  <nav class="navlinks">
+    <a href="index.html" data-i18n="nav.sim">仿真器</a>
+    <a href="solutions.html" data-i18n="nav.routes">技术路线</a>
+    <a href="products.html" data-i18n="nav.equip">设备参考</a>
+    <a href="method.html" data-i18n="nav.method">计算口径</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang">
+      <button data-lang-btn="zh" class="on">中文</button>
+      <button data-lang-btn="en">EN</button>
+    </div>
+    <a class="btn btn--primary" href="index.html" data-i18n="nav.start">开始仿真</a>
+    <button class="burger" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<section class="section section--alt" style="padding-bottom:34px">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:0;max-width:52em">
+      <div class="eyebrow">METHOD</div>
+      <h1 style="font-size:clamp(1.9rem,3.6vw,2.7rem)">计算口径与假设</h1>
+      <p>工具里每一个数字都能追溯到下面的公式和系数。写这一页的目的有两个：让看结果的人知道数字是怎么来的，也让工程团队能直接把系数换成你们自己的数据。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:26px">
+  <div class="container">
+
+    <h2>一、路线判定规则</h2>
+    <p>选「自动推荐」时，按下面的顺序判断，命中即返回：</p>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>条件</th><th>推荐路线</th><th>依据</th></tr></thead>
+        <tbody>
+          <tr><td>单柜 &lt; 25 kW</td><td>风冷优先</td><td>低于液冷经济阈值，风冷即可满足；建议仅预留管井与配电</td></tr>
+          <tr><td>存量改造 且 单柜 ≤ 80 kW</td><td>风液混合</td><td>整柜替换代价高，保留原空调与配电、只换末端更经济</td></tr>
+          <tr><td>单柜 &gt; 130 kW</td><td>浸没式</td><td>超出冷板的可靠散热区间</td></tr>
+          <tr><td>其余（25–130 kW）</td><td>冷板式</td><td>产业化最成熟、改造量最小</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:44px">二、核心公式</h2>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>项目</th><th>公式</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>总 IT 负载</td><td>P<sub>IT</sub> = 机柜数 × 单柜功率</td><td>kW</td></tr>
+          <tr><td>液冷负荷</td><td>P<sub>L</sub> = P<sub>IT</sub> × 液冷承担比例</td><td>冷板 90%、浸没 100%、风液混合 75%</td></tr>
+          <tr><td>风侧残余</td><td>P<sub>A</sub> = P<sub>IT</sub> − P<sub>L</sub></td><td>由机房空调承担</td></tr>
+          <tr><td>体积流量</td><td>Q = P<sub>L</sub> × k / ΔT</td><td>m³/h；k 为介质系数，见下表</td></tr>
+          <tr><td>管径</td><td>D = √(4 × (Q/3600) / (π × v))</td><td>v 取 1.8 m/s，向上取标准 DN</td></tr>
+          <tr><td>实际流速</td><td>v = (Q/3600) / (π × D²/4)</td><td>超过 2.6 m/s 时给出提示</td></tr>
+          <tr><td>节点数</td><td>N = ⌈单柜功率 / 12 kW⌉ × 机柜数</td><td>12 kW 为单节点（8 卡整机）假设值</td></tr>
+          <tr><td>快接头数</td><td>Q<sub>D</sub> = N × 2</td><td>每节点进出各 1 只</td></tr>
+          <tr><td>室外散热</td><td>P<sub>out</sub> = P<sub>L</sub> × 1.12</td><td>12% 余量</td></tr>
+          <tr><td>整机功耗</td><td>P<sub>total</sub> = P<sub>IT</sub> × PUE</td><td>—</td></tr>
+          <tr><td>年耗电</td><td>E = P<sub>IT</sub> × 年运行小时 × PUE / 1000</td><td>MWh</td></tr>
+          <tr><td>相对风冷节省</td><td>ΔE = P<sub>IT</sub> × h × (PUE<sub>风冷基准</sub> − PUE) / 1000</td><td>基准 PUE 见气候表</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:44px">三、经验系数</h2>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>系数</th><th>取值</th><th>来源 / 理由</th></tr></thead>
+        <tbody>
+          <tr><td>介质系数 k（水基）</td><td>0.861</td><td>3600 / (1000 kg/m³ × 4.18 kJ/kg·K)</td></tr>
+          <tr><td>介质系数 k（绝缘液）</td><td>2.500</td><td>按比热 ≈1.8、密度 ≈800 估算</td></tr>
+          <tr><td>经济流速 v</td><td>1.8 m/s</td><td>二次侧主管常用区间 1.5–2.5</td></tr>
+          <tr><td>CDU 标准档位</td><td>300 / 500 / 800 / 1200 / 1600 / 2000 / 2500 kW</td><td>取满足负荷且台数 ≤4 的最小档位</td></tr>
+          <tr><td>冗余</td><td>N+1 或 2N</td><td>N+1 = 需求台数 +1 台备用；2N = 需求台数翻倍</td></tr>
+          <tr><td>单节点功率</td><td>12 kW</td><td>8 卡整机常见区间 8–14 kW</td></tr>
+          <tr><td>单柜占地</td><td>1.58 m²</td><td>0.6 × 1.2 m 机柜 + 前后通道折算</td></tr>
+          <tr><td>风冷基准 PUE</td><td>温带 1.45 / 湿热 1.55 / 寒冷 1.35</td><td>用于算节能收益</td></tr>
+          <tr><td>液冷系统造价</td><td>冷板 2800–4200 / 浸没 4500–6500 / 风液混合 2200–3200 元/kW</td><td>二次侧为主的粗估，不含土建与一次侧管路</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:44px">四、工期模型</h2>
+    <p>基线工期：机房新建 18 周、存量改造 10 周、预制舱 10 周；按机柜数每 20 台加 2 周。
+       上线节奏为「较快」乘 0.8，「极速」乘 0.6——这只是压缩系数，实际能否压到，取决于土建、并网与长周期设备，不是液冷本身能决定的。</p>
+
+    <h2 style="margin-top:44px">六、服务器组装定制口径</h2>
+    <p>整机定制与液冷是同一套热设计的两端：节点功率决定冷板与 CDU，机箱高度决定每柜能放几个节点。这一节的口径与液冷部分相互引用。</p>
+
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>项目</th><th>公式 / 取值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>节点功率</td><td>P<sub>node</sub> = GPU 数 × 单卡 TDP + 2.5 kW</td><td>2.5 kW 为 CPU、内存、网卡、电源损耗的合计假设</td></tr>
+          <tr><td>每柜节点数</td><td>N<sub>rack</sub> = min( ⌊机柜功率 / P<sub>node</sub>⌋ , ⌊42U / 机箱U⌋ )</td><td>两个约束取小值，结果会标明受哪个限制</td></tr>
+          <tr><td>GPU 总卡数</td><td>N<sub>rack</sub> × 机柜数 × 每节点 GPU 数</td><td>冷板数量与此相同（每卡 1 片）</td></tr>
+          <tr><td>内存条数</td><td>节点数 × ⌈内存 GB / 64⌉</td><td>按 64 GB/条折算</td></tr>
+          <tr><td>NVMe 块数</td><td>节点数 × ⌈存储 TB / 3.84⌉</td><td>按 3.84 TB/块折算</td></tr>
+          <tr><td>组装人力</td><td>工厂 0.5 人日/节点；现场 1.2 人日/节点</td><td>含冷板装配、烧机与打压</td></tr>
+          <tr><td>组装产能</td><td>工厂 120 节点/周；现场 60 节点/周</td><td>用于推算组装交期，不是承诺值</td></tr>
+          <tr><td>组装与测试服务费</td><td>工厂 800–1500 元/节点；现场 1500–2600 元/节点</td><td>只含组装与测试，<strong>不含硬件采购价</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:26px">可选平台与参数</h3>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>平台</th><th>单卡 TDP</th><th>显存</th><th>BF16 算力</th><th>形态</th><th>液冷建议</th><th>示例单价</th></tr></thead>
+        <tbody>
+          <tr><td>RTX 3090</td><td>350 W</td><td>24 GB</td><td>71 TFLOPS</td><td>PCIe</td><td>可选（改装冷板）</td><td>7,000 元</td></tr>
+          <tr><td>RTX 4090</td><td>450 W</td><td>24 GB</td><td>165 TFLOPS</td><td>PCIe</td><td>可选（改装冷板）</td><td>18,000 元</td></tr>
+          <tr><td>RTX 5080</td><td>360 W</td><td>16 GB</td><td>225 TFLOPS</td><td>PCIe</td><td>可选（改装冷板）</td><td>9,000 元</td></tr>
+          <tr><td>RTX 5090</td><td>575 W</td><td>32 GB</td><td>419 TFLOPS</td><td>PCIe</td><td>可选（改装冷板）</td><td>20,000 元</td></tr>
+          <tr><td>A100 80GB</td><td>400 W</td><td>80 GB</td><td>312 TFLOPS</td><td>SXM</td><td>建议</td><td>90,000 元</td></tr>
+          <tr><td>L40S 48GB</td><td>350 W</td><td>48 GB</td><td>362 TFLOPS</td><td>PCIe</td><td>可选</td><td>55,000 元</td></tr>
+          <tr><td>RTX PRO 6000 96GB</td><td>600 W</td><td>96 GB</td><td>500 TFLOPS</td><td>PCIe（Server Ed.）</td><td>建议</td><td>70,000 元</td></tr>
+          <tr><td>H100 80GB</td><td>700 W</td><td>80 GB</td><td>990 TFLOPS</td><td>SXM</td><td>建议</td><td>250,000 元</td></tr>
+          <tr><td>H200 141GB</td><td>700 W</td><td>141 GB</td><td>990 TFLOPS</td><td>SXM</td><td>建议</td><td>300,000 元</td></tr>
+          <tr><td>B200 192GB</td><td>1000 W</td><td>192 GB</td><td>2,250 TFLOPS</td><td>SXM</td><td>必须</td><td>400,000 元</td></tr>
+          <tr><td>B300 288GB</td><td>1100 W</td><td>288 GB</td><td>2,500 TFLOPS</td><td>SXM</td><td>必须</td><td>480,000 元</td></tr>
+          <tr><td>国产加速卡</td><td>400 W</td><td>64 GB</td><td>200 TFLOPS</td><td>PCIe/SXM</td><td>可选</td><td>60,000 元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#6B7C93">TDP 取公开的功耗上限；算力为 BF16 稠密估算值，<strong>不是实测训练吞吐</strong>
+      （实测通常只有标称的 30–50%，且强依赖并行策略与网络）。用于横向比较选型可以，用于承诺性能不行。</p>
+    <p style="font-size:13px;color:#6B7C93"><strong>关于消费级与工作站卡：</strong>RTX 5080 / 5090 与 RTX PRO 6000 的官方宣传多用
+      FP4 / FP8 稀疏口径（例如「3352 AI TOPS」），与数据中心卡的 BF16 稠密值不是一回事，直接比会高估好几倍。
+      本表已统一折算到 BF16 稠密，误差约 ±20%。另外这三类是 PCIe 卡、无 NVLink，多卡通信能力弱于 SXM 平台，
+      做大规模训练时要额外评估。</p>
+
+    <h3 style="margin-top:26px">成本与性价比口径</h3>
+    <div class="table-wrap">
+      <table class="spec">
+        <thead><tr><th>项目</th><th>公式</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>单节点 BOM</td><td>GPU 单价 × 卡数 + 主板 + 内存条 × 条数 + NVMe × 块数 + 电源 + 机箱 + 网卡</td><td>元 / 节点</td></tr>
+          <tr><td>整机总成本</td><td>单节点 BOM × 节点数</td><td><strong>不含液冷系统、软件与网络交换机</strong></td></tr>
+          <tr><td>单位算力成本</td><td>整机总成本 ÷ 总算力（PFLOPS）</td><td>万元 / PFLOPS，越低越划算</td></tr>
+          <tr><td>算力密度</td><td>单节点算力（TFLOPS）÷ 单节点功率（kW）</td><td>TFLOPS/kW，衡量「每千瓦能买到多少算力」</td></tr>
+          <tr><td>显存总量</td><td>卡数 × 单卡显存</td><td>决定能不能装下大模型，本表不做判断</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:16px"><strong>单价是输入项，不是内置结论。</strong>面板里的「零件单价」默认填的是示例价，
+      请替换成你手上的实际报价——GPU、内存、NVMe 的价格随时点与渠道波动极大，工具不替你判断价格，只负责算总账。
+      切换 GPU 平台时，GPU 单价会自动带出该平台的示例价，改过之后就以你输入的数字为准。</p>
+
+    <p><strong>对比表的读法：</strong>机柜数、单柜功率、机箱形态、内存与存储配置全部锁死，只替换 GPU 平台，
+      所以差异只来自「单卡功耗 → 每柜能放几个节点」和「单卡算力 → 单位算力成本」。
+      ★ 标记的是当前单价下单位算力成本最低的平台。但要注意：<strong>这张表不反映显存容量、
+      训练效率、生态兼容性与二手残值</strong>——3090 的万元/PFLOPS 未必难看，但它撑不起 B200 能跑的模型。</p>
+
+    <h3 style="margin-top:26px">多平台对比的计算方式</h3>
+    <p>对每个平台独立重算一遍：节点功率 → 每柜节点数（取功率与机箱高度的较小值）→ 节点数 → 卡数 → 总算力 → 整机成本。
+      机柜数与单柜功率用的是你当前面板里的值，所以调整机柜条件时，整张对比表会跟着变。</p>
+
+    <h2 style="margin-top:44px">七、已知局限</h2>
+    <ul class="sup-list" style="font-size:14.5px">
+      <li><strong>没有做逐时负荷与气象耦合。</strong>干冷器容量按 12% 余量估，未按当地干球/湿球温度逐时校核。</li>
+      <li><strong>造价是区间估算。</strong>不含土建、消防、变配电扩容与一次侧机房改造，国别差异（关税、认证、海运）也很大。</li>
+      <li><strong>没有算水力平衡。</strong>只给了主管管径与总流量，实际需做管路阻力计算与泵扬程选型。</li>
+      <li><strong>冗余只做了台数层面。</strong>未涉及环网、双路供电与末端 A/B 路的具体拓扑。</li>
+      <li><strong>浸没式的介质成本未计入。</strong>绝缘液初次填充与补充是一笔不小的开支。</li>
+      <li><strong>整机侧未算集群网络。</strong>只按 1 张/节点折算网卡，未涉及交换机、光模块与布线。</li>
+      <li><strong>整机侧未算存储集群与备份。</strong>只算节点本地 NVMe，PB 级并行文件系统不在范围内。</li>
+      <li><strong>组装交期是产能推算。</strong>120 节点/周是假设产能，实际取决于物料齐套与排产，不是承诺交期。</li>
+      <li><strong>算力不做折算。</strong>表里直接累加标称算力，未按实测 MFU 折算，也未考虑多机通信损耗。</li>
+      <li><strong>成本不含液冷与软件。</strong>对比表里的「整机成本」只是硬件 BOM，液冷系统、集群网络、调度平台都在外。</li>
+      <li><strong>不判断显存是否够用。</strong>能不能跑某个模型由显存与并行策略决定，本表只给总显存，不做可行性判断。</li>
+    </ul>
+
+    <div class="note" style="margin-top:26px">
+      这些系数是按通用工程经验设定的，替换成你们自己的历史项目数据后，结果会更贴近实际。整机相关系数集中在
+      <code>assets/js/sim.js</code> 顶部的 <code>GPU</code>、<code>NODE_OVERHEAD</code>、<code>MEM_STICK</code>、<code>NVME_DRIVE</code>，液冷相关系数集中在 <code>CDU_CAPS</code>、<code>NODE_KW</code>、<code>ROUTE</code>、<code>CLIMATE</code> 等常量里。
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="color:#fff;margin-bottom:14px">
+          <span class="mark">LC</span>
+          <span><span>液冷方案仿真器</span><small>LIQUID COOLING SIZER</small></span>
+        </a>
+        <p style="max-width:34em">一个参数化的液冷方案框架生成工具。输入机柜功率与场地条件，输出技术路线、系统配置、设备清单与分期建议，用于售前沟通与方案讨论。</p>
+        <div class="foot-qr">
+          <img src="assets/img/whatsapp-qr.png" alt="WhatsApp QR code" width="104" height="104" loading="lazy">
+          <div class="foot-qr-txt">
+            <strong data-i18n="foot.qr">WhatsApp 扫码联系</strong>
+            <span data-i18n="foot.qrTip">用手机相机或 WhatsApp 扫码，直接发起对话</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>导航</h4>
+        <ul style="list-style:none;padding:0">
+          <li><a href="index.html">仿真器</a></li>
+          <li><a href="solutions.html">技术路线</a></li>
+          <li><a href="products.html">设备参考</a></li>
+          <li><a href="method.html">计算口径</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>计算结果包含</h4>
+        <ul style="list-style:none;padding:0">
+          <li>技术路线与判定依据</li>
+          <li>CDU 规格与数量</li>
+          <li>流量、管径与末端数量</li>
+          <li>设备清单与分期计划</li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用说明</h4>
+        <ul style="list-style:none;padding:0">
+          <li>结果实时更新</li>
+          <li>可一键导出 / 打印</li>
+          <li>默认值为示例数据</li>
+          <li>输出为估算，非正式设计</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 液冷方案仿真器 · 本地演示版</span>
+      <span>参数与系数为工程经验值，正式项目以现场勘测与设备规格书为准。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

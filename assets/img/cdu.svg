@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" role="img" aria-label="CDU front panel">
+  <defs>
+    <linearGradient id="cd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14344F"/><stop offset="1" stop-color="#0A1E33"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="400" rx="16" fill="#F1F7FB"/>
+  <rect x="120" y="34" width="240" height="332" rx="12" fill="url(#cd)" stroke="#2E5A85"/>
+  <!-- handle -->
+  <rect x="212" y="18" width="56" height="12" rx="6" fill="#2E5A85"/>
+  <!-- display -->
+  <rect x="144" y="54" width="192" height="72" rx="8" fill="#062033" stroke="#22D3EE" stroke-width="1.4"/>
+  <g font-family="monospace" font-size="13" fill="#22D3EE">
+    <text x="158" y="80">FLOW  42.6 m³/h</text>
+    <text x="158" y="100">ΔT    4.2 K</text>
+    <text x="158" y="120" fill="#7FE3F5">LEAK  OK</text>
+  </g>
+  <!-- pumps -->
+  <g>
+    <circle cx="186" cy="176" r="26" fill="#0B2A45" stroke="#38BDF8" stroke-width="1.6"/>
+    <circle cx="294" cy="176" r="26" fill="#0B2A45" stroke="#38BDF8" stroke-width="1.6"/>
+    <g stroke="#38BDF8" stroke-width="2" stroke-linecap="round">
+      <path d="M186 164v12M186 176l9 6"/><path d="M294 164v12M294 176l9 6"/>
+    </g>
+    <text x="186" y="216" fill="#8FA3BA" font-size="10" text-anchor="middle" font-family="monospace">PUMP A</text>
+    <text x="294" y="216" fill="#8FA3BA" font-size="10" text-anchor="middle" font-family="monospace">PUMP B</text>
+  </g>
+  <!-- ports -->
+  <g>
+    <circle cx="160" cy="272" r="15" fill="#0B2A45" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="212" cy="272" r="15" fill="#0B2A45" stroke="#F97316" stroke-width="3"/>
+    <circle cx="268" cy="272" r="15" fill="#0B2A45" stroke="#F97316" stroke-width="3"/>
+    <circle cx="320" cy="272" r="15" fill="#0B2A45" stroke="#38BDF8" stroke-width="3"/>
+    <g fill="#8FA3BA" font-size="9" text-anchor="middle" font-family="monospace">
+      <text x="160" y="302">IN</text><text x="212" y="302">OUT</text>
+      <text x="268" y="302">FILL</text><text x="320" y="302">DRAIN</text>
+    </g>
+  </g>
+  <!-- vent -->
+  <g stroke="#3E7CB0" stroke-width="2" opacity=".8">
+    <path d="M146 330h188M146 340h188"/>
+  </g>
+  <text x="240" y="386" fill="#6B7C93" font-size="12" text-anchor="middle" font-family="monospace">CDU · N+1 pump · negative pressure loop</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Prefabricated liquid cooled pod">
+  <rect width="640" height="340" rx="16" fill="#F1F7FB"/>
+  <!-- container -->
+  <rect x="70" y="86" width="430" height="176" rx="8" fill="#0C2138" stroke="#2E5A85"/>
+  <!-- corrugation -->
+  <g stroke="#1B3A5C" stroke-width="2" opacity=".9">
+    <path d="M100 86v176M130 86v176M160 86v176M190 86v176M220 86v176M250 86v176M280 86v176M310 86v176M340 86v176M370 86v176M400 86v176M430 86v176M460 86v176"/>
+  </g>
+  <!-- racks inside -->
+  <g fill="#12405F">
+    <rect x="106" y="108" width="52" height="132" rx="4"/>
+    <rect x="170" y="108" width="52" height="132" rx="4"/>
+    <rect x="234" y="108" width="52" height="132" rx="4"/>
+  </g>
+  <g fill="#22D3EE" opacity=".8">
+    <rect x="116" y="120" width="32" height="6" rx="3"/><rect x="116" y="134" width="32" height="6" rx="3"/>
+    <rect x="116" y="148" width="32" height="6" rx="3"/><rect x="116" y="162" width="32" height="6" rx="3"/>
+    <rect x="180" y="120" width="32" height="6" rx="3"/><rect x="180" y="134" width="32" height="6" rx="3"/>
+    <rect x="180" y="148" width="32" height="6" rx="3"/><rect x="180" y="162" width="32" height="6" rx="3"/>
+    <rect x="244" y="120" width="32" height="6" rx="3"/><rect x="244" y="134" width="32" height="6" rx="3"/>
+    <rect x="244" y="148" width="32" height="6" rx="3"/><rect x="244" y="162" width="32" height="6" rx="3"/>
+  </g>
+  <!-- CDU bay -->
+  <rect x="310" y="108" width="70" height="132" rx="4" fill="#0A2C46" stroke="#22D3EE" stroke-width="1.2"/>
+  <circle cx="345" cy="150" r="16" fill="none" stroke="#22D3EE" stroke-width="2"/>
+  <g stroke="#22D3EE" stroke-width="2" stroke-linecap="round"><path d="M345 138v12M345 150l8 6"/></g>
+  <text x="345" y="200" fill="#7FE3F5" font-size="9" text-anchor="middle" font-family="monospace">CDU</text>
+  <!-- power -->
+  <rect x="400" y="108" width="72" height="132" rx="4" fill="#0A2C46" stroke="#3E7CB0"/>
+  <g stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round">
+    <path d="M424 128l-10 24h16l-10 24"/>
+  </g>
+  <text x="436" y="200" fill="#F5C069" font-size="9" text-anchor="middle" font-family="monospace">POWER</text>
+  <!-- ground -->
+  <path d="M60 262h450" stroke="#B9D2E4" stroke-width="3"/>
+  <path d="M70 262v26M510 262v26" stroke="#B9D2E4" stroke-width="3"/>
+  <!-- connections -->
+  <g stroke-linecap="round">
+    <path d="M500 130h56" stroke="#F97316" stroke-width="7"/>
+    <path d="M500 190h56" stroke="#38BDF8" stroke-width="7"/>
+    <path d="M556 130v60" stroke="#B9D2E4" stroke-width="7" stroke-dasharray="10 8" opacity=".7"/>
+  </g>
+  <g fill="#6B7C93" font-family="monospace" font-size="10">
+    <text x="512" y="118">water</text><text x="512" y="212">power</text>
+  </g>
+  <text x="285" y="316" fill="#6B7C93" font-size="12" text-anchor="middle" font-family="monospace">factory-built pod · 130 kW/rack · site connects water + power only</text>
+</svg>

@@ -1,876 +1,379 @@
 <!DOCTYPE html>
-<html lang="zh-HK">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>香港济岁堂中药厂 - 百年传承 品质保证</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
-        }
-        
-        body {
-            background-color: #f8f5f0;
-            color: #333;
-            line-height: 1.6;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path fill="%23d4e8d0" opacity="0.2" d="M0,0 C0,0 50,50 100,50 C150,50 200,0 200,0 L200,200 L0,200 Z"/></svg>');
-            background-size: 300px;
-            position: relative;
-        }
-        
-        body:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle, transparent 20%, #f8f5f0 80%), 
-                        linear-gradient(to bottom, rgba(248,245,240,0.9), rgba(248,245,240,0.9));
-            z-index: -1;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            overflow: hidden;
-        }
-        
-        /* 头部样式 */
-        header {
-            background: linear-gradient(to right, #1a3c1f, #2c5b2e);
-            color: #fff;
-            padding: 15px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-        
-        .logo {
-            display: flex;
-            align-items: center;
-        }
-        
-        .logo h1 {
-            font-size: 2.2rem;
-            font-weight: bold;
-            margin-left: 15px;
-            letter-spacing: 3px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            font-family: 'STKaiti', serif;
-        }
-        
-        .logo-icon {
-            font-size: 2.5rem;
-            color: #d4af37;
-            background: #fff;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
-        }
-        
-        .contact-info {
-            text-align: right;
-            font-size: 0.9rem;
-        }
-        
-        .contact-info a {
-            color: #d4af37;
-            text-decoration: none;
-            margin-left: 15px;
-        }
-        
-        /* 导航栏 */
-        nav {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(5px);
-            margin-top: 10px;
-            border-top: 1px solid rgba(255,255,255,0.2);
-            border-bottom: 1px solid rgba(255,255,255,0.2);
-        }
-        
-        .nav-container {
-            display: flex;
-            justify-content: center;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav li {
-            position: relative;
-        }
-        
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            padding: 15px 25px;
-            display: block;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            font-size: 1.1rem;
-        }
-        
-        nav a:hover, nav a.active {
-            background: rgba(255,255,255,0.2);
-            color: #d4af37;
-        }
-        
-        nav a:after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 0;
-            height: 3px;
-            background: #d4af37;
-            transition: all 0.3s ease;
-        }
-        
-        nav a:hover:after, nav a.active:after {
-            left: 10%;
-            width: 80%;
-        }
-        
-        /* 轮播图 */
-        .hero {
-            position: relative;
-            height: 500px;
-            overflow: hidden;
-            margin-bottom: 50px;
-        }
-        
-        .slides {
-            display: flex;
-            height: 100%;
-            transition: transform 0.5s ease;
-        }
-        
-        .slide {
-            min-width: 100%;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-        
-        .slide-content {
-            max-width: 600px;
-            margin-left: 10%;
-            color: white;
-            padding: 30px;
-            background: rgba(26, 60, 31, 0.8);
-            border-left: 5px solid #d4af37;
-            border-radius: 0 10px 10px 0;
-        }
-        
-        .slide-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            font-family: 'STKaiti', serif;
-        }
-        
-        .slide-content p {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background: #d4af37;
-            color: #1a3c1f;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            border: 2px solid #d4af37;
-        }
-        
-        .btn:hover {
-            background: transparent;
-            color: #d4af37;
-        }
-        
-        .slide-controls {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-        }
-        
-        .slide-indicator {
-            width: 12px;
-            height: 12px;
-            background: rgba(255,255,255,0.5);
-            border-radius: 50%;
-            margin: 0 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        
-        .slide-indicator.active {
-            background: #d4af37;
-            transform: scale(1.2);
-        }
-        
-        /* 关于我们 */
-        .section {
-            padding: 60px 20px;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-        
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: #1a3c1f;
-            display: inline-block;
-            padding: 0 20px;
-            background: #f8f5f0;
-            position: relative;
-            z-index: 2;
-            font-family: 'STKaiti', serif;
-        }
-        
-        .section-title:after {
-            content: "";
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: #d4af37;
-            z-index: 1;
-        }
-        
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-        }
-        
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-text h3 {
-            color: #1a3c1f;
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-        }
-        
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-        
-        .about-image {
-            flex: 1;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border: 5px solid #fff;
-            position: relative;
-            height: 350px;
-            background: linear-gradient(45deg, #2c5b2e, #1a3c1f);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.2);
-            font-size: 3rem;
-        }
-        
-        /* 产品展示 */
-        .products {
-            background: #e8f1e6;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .products:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><path fill="none" stroke="%232c5b2e" stroke-width="0.5" opacity="0.1" d="M20,20 Q40,5 50,30 T90,20"/></svg>');
-            background-size: 200px;
-            opacity: 0.2;
-        }
-        
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-        
-        .product-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-        }
-        
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
-        }
-        
-        .product-image {
-            height: 200px;
-            background: linear-gradient(45deg, #1a3c1f, #2c5b2e);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.2);
-            font-size: 5rem;
-        }
-        
-        .product-info {
-            padding: 20px;
-        }
-        
-        .product-info h3 {
-            color: #1a3c1f;
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-        }
-        
-        .product-info p {
-            color: #666;
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-        }
-        
-        .product-category {
-            display: inline-block;
-            background: #e8f1e6;
-            color: #2c5b2e;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
-        }
-        
-        /* GMP认证 */
-        .gmp-certification {
-            text-align: center;
-        }
-        
-        .gmp-content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 30px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            position: relative;
-            border: 1px solid #e0e7d7;
-        }
-        
-        .gmp-badge {
-            width: 120px;
-            height: 120px;
-            background: #d4af37;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: -60px auto 20px;
-            font-size: 2.5rem;
-            color: #1a3c1f;
-            border: 5px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .gmp-content p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-        
-        /* 新闻动态 */
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
-        
-        .news-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-        }
-        
-        .news-image {
-            height: 200px;
-            background: linear-gradient(45deg, #1a3c1f, #2c5b2e);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255,255,255,0.2);
-            font-size: 4rem;
-        }
-        
-        .news-content {
-            padding: 25px;
-        }
-        
-        .news-date {
-            color: #d4af37;
-            font-size: 0.9rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-        
-        .news-content h3 {
-            color: #1a3c1f;
-            margin-bottom: 15px;
-            font-size: 1.4rem;
-        }
-        
-        .news-content p {
-            color: #666;
-            margin-bottom: 15px;
-        }
-        
-        /* 底部 */
-        footer {
-            background: #1a3c1f;
-            color: #b8c9b5;
-            padding: 60px 0 20px;
-        }
-        
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            padding: 0 20px;
-            margin-bottom: 40px;
-        }
-        
-        .footer-col h3 {
-            color: #d4af37;
-            font-size: 1.4rem;
-            margin-bottom: 25px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-        
-        .footer-col h3:after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background: #d4af37;
-        }
-        
-        .footer-col p, .footer-col li {
-            margin-bottom: 15px;
-            font-size: 1rem;
-        }
-        
-        .footer-col ul {
-            list-style: none;
-        }
-        
-        .footer-col a {
-            color: #b8c9b5;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        
-        .footer-col a:hover {
-            color: #d4af37;
-        }
-        
-        .contact-list li {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 20px;
-        }
-        
-        .contact-list i {
-            color: #d4af37;
-            margin-right: 15px;
-            font-size: 1.2rem;
-            min-width: 20px;
-        }
-        
-        .copyright {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            font-size: 0.9rem;
-        }
-        
-        /* 响应式设计 */
-        @media (max-width: 900px) {
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .header-top {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .contact-info {
-                text-align: center;
-            }
-            
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-        }
-        
-        @media (max-width: 600px) {
-            .hero {
-                height: 400px;
-            }
-            
-            .slide-content {
-                margin: 0 auto;
-                padding: 20px;
-            }
-            
-            nav a {
-                padding: 12px 15px;
-                font-size: 1rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>液冷方案仿真器 · Liquid Cooling Sizer</title>
+<meta name="description" content="输入机柜功率、场地条件与整机配置，自动生成液冷技术路线、CDU 配置、流量管径、成本与算力、设备清单、分期计划与投资区间。Parametric liquid cooling framework generator.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/sim.css">
 </head>
 <body>
-    <!-- 头部 -->
-    <header>
-        <div class="container">
-            <div class="header-top">
-                <div class="logo">
-                    <div class="logo-icon">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <h1>香港济岁堂</h1>
-                </div>
-                <div class="contact-info">
-                    <p><i class="fas fa-phone"></i> 电话: (852) 1234-5678</p>
-                    <p><i class="fas fa-envelope"></i> 邮箱: <a href="mailto:info@jisuitang.hk">info@jisuitang.hk</a></p>
-                </div>
-            </div>
-            
-            <nav>
-                <div class="nav-container">
-                    <ul>
-                        <li><a href="index.html" class="active">首页</a></li>
-                        <li><a href="factory-plan.html">工厂选址</a></li>
-                        <li><a href="organization.html">任务解构</a></li>
-                        <li><a href="gmp.html">GMP认证</a></li>
-                        <li><a href="news.html">新闻动态</a></li>
-                        <li><a href="contact.html">联系我们</a></li>
-                    </ul>
-                </div>
-            </nav>
+
+<div class="topbar"><div class="container">
+  <span data-i18n="top.left">液冷方案仿真器 · 参数化方案框架生成</span>
+  <span data-i18n="top.right">输出为工程估算，非正式设计</span>
+</div></div>
+
+<header class="nav"><div class="container">
+  <a class="brand" href="index.html">
+    <span class="mark">LC</span>
+    <span><span>Liquid Cooling Sizer</span><small>液冷方案仿真器</small></span>
+  </a>
+  <nav class="navlinks">
+    <a href="index.html" data-i18n="nav.sim">仿真器</a>
+    <a href="solutions.html" data-i18n="nav.routes">技术路线</a>
+    <a href="products.html" data-i18n="nav.equip">设备参考</a>
+    <a href="method.html" data-i18n="nav.method">计算口径</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang">
+      <button data-lang-btn="zh" class="on">中文</button>
+      <button data-lang-btn="en">EN</button>
+    </div>
+    <a class="btn btn--primary" href="#result-area" data-i18n="nav.result">查看结果</a>
+    <button class="burger" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<section class="sim-head">
+  <div class="container">
+    <h1 data-i18n="idx.h1">输入几个参数，先看方案框架</h1>
+    <p data-i18n="idx.lede">不用填表、不用等报价。把机柜功率、数量、场地条件和整机配置填进去，工具会算出技术路线、CDU 配置、流量与管径、整机成本、设备清单、分期计划和投资区间。想省事可以直接点左侧面板顶部的一组示例数据。</p>
+  </div>
+</section>
+
+<section class="sim">
+  <div class="container sim-grid">
+
+    <!-- ================= 参数面板 ================= -->
+    <aside class="sim-panel">
+      <h2 data-i18n="idx.panel">参数输入</h2>
+      <p class="hint" data-i18n="idx.panelHint">改动任意一项，结果实时更新。</p>
+
+      <div class="presets">
+        <button data-preset="small" data-i18n="idx.preset.small">小型推理</button>
+        <button data-preset="mid" data-i18n="idx.preset.mid">中型训练</button>
+        <button data-preset="large" data-i18n="idx.preset.large">大型训练</button>
+        <button data-preset="retro" data-i18n="idx.preset.retro">存量改造</button>
+        <button data-preset="pod" data-i18n="idx.preset.pod">预制舱极速</button>
+      </div>
+
+      <fieldset class="fs">
+        <legend data-i18n="idx.fs.site">项目条件</legend>
+        <div class="ctl">
+          <label for="climate" data-i18n="idx.climate">气候条件</label>
+          <select id="climate">
+            <option value="temperate" data-i18n="idx.climate.temperate">温带 / 四季分明</option>
+            <option value="hot_humid" selected data-i18n="idx.climate.hot">亚热带湿润 / 高温高湿</option>
+            <option value="cold" data-i18n="idx.climate.cold">寒冷地区</option>
+          </select>
         </div>
-    </header>
-    
-    <!-- 轮播图 -->
-    <section class="hero">
-        <div class="slides">
-            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x500?text=GMP生产车间') center/cover;">
-                <div class="slide-content">
-                    <h2>百年传承 品质保证</h2>
-                    <p>香港济岁堂中药厂，源自1910年，秉承传统工艺结合现代科技，为您提供高品质中药产品。</p>
-                    <a href="about.html" class="btn">了解更多</a>
-                </div>
-            </div>
-            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x500?text=道地药材种植基地') center/cover;">
-                <div class="slide-content">
-                    <h2>道地药材 精心炮制</h2>
-                    <p>严格甄选道地药材，遵循古法炮制工艺，确保每一味药材发挥最大药效。</p>
-                    <a href="products.html" class="btn">查看产品</a>
-                </div>
-            </div>
-            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://via.placeholder.com/1200x500?text=GMP认证生产车间') center/cover;">
-                <div class="slide-content">
-                    <h2>GMP认证 品质保障</h2>
-                    <p>香港首批获得GMP认证的中药生产企业，严格遵循药品生产质量管理规范。</p>
-                    <a href="gmp.html" class="btn">认证详情</a>
-                </div>
-            </div>
+        <div class="ctl">
+          <label data-i18n="idx.build">建设类型</label>
+          <div class="seg" data-seg="build">
+            <button data-v="new" class="on" data-i18n="idx.build.new">新建</button>
+            <button data-v="retrofit" data-i18n="idx.build.retro">存量改造</button>
+          </div>
         </div>
-        <div class="slide-controls">
-            <div class="slide-indicator active"></div>
-            <div class="slide-indicator"></div>
-            <div class="slide-indicator"></div>
+        <div class="ctl">
+          <label data-i18n="idx.form">部署形式</label>
+          <div class="seg" data-seg="form">
+            <button data-v="room" class="on" data-i18n="idx.form.room">机房内</button>
+            <button data-v="pod" data-i18n="idx.form.pod">预制舱</button>
+          </div>
         </div>
-    </section>
-    
-    <!-- 关于我们 -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>关于济岁堂</h2>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>百年老字号 传承中药文化</h3>
-                    <p>香港济岁堂创立于1910年，至今已有百年历史。我们始终秉承"济世救民，延年益寿"的宗旨，坚持选用道地药材，遵循古法炮制工艺，结合现代制药技术，为消费者提供安全、有效、高品质的中药产品。</p>
-                    <p>经过百年发展，济岁堂已成为香港领先的中药生产企业，拥有现代化的GMP认证生产基地，配备先进的生产设备和检测仪器，确保每一批产品都符合最高质量标准。</p>
-                    <p>我们的产品涵盖传统方剂、中药饮片、中成药、保健食品等多个系列，深受香港及海外消费者信赖。</p>
-                    <a href="about.html" class="btn">了解更多</a>
-                </div>
-                <div class="about-image">
-                    <i class="fas fa-mortar-pestle"></i>
-                </div>
-            </div>
+        <div class="ctl">
+          <label for="urgency" data-i18n="idx.urgency">上线节奏</label>
+          <select id="urgency">
+            <option value="normal" data-i18n="idx.urgency.normal">常规（6 个月以上）</option>
+            <option value="fast" data-i18n="idx.urgency.fast">较快（3–6 个月）</option>
+            <option value="extreme" data-i18n="idx.urgency.extreme">极速（3 个月内）</option>
+          </select>
         </div>
-    </section>
-    
-    <!-- 产品中心 -->
-    <section class="section products">
-        <div class="container">
-            <div class="section-title">
-                <h2>产品中心</h2>
-            </div>
-            <div class="product-grid">
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fas fa-capsules"></i>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">中成药系列</span>
-                        <h3>安神补心胶囊</h3>
-                        <p>精选酸枣仁、五味子、麦冬等药材，养心安神，改善失眠多梦、心悸健忘等症状。</p>
-                        <a href="products.html" class="btn">查看详情</a>
-                    </div>
-                </div>
-                
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fas fa-wine-bottle"></i>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">传统方剂</span>
-                        <h3>十全大补汤</h3>
-                        <p>源自宋代《太平惠民和剂局方》，由十味名贵药材组成，气血双补，强身健体。</p>
-                        <a href="products.html" class="btn">查看详情</a>
-                    </div>
-                </div>
-                
-                <div class="product-card">
-                    <div class="product-image">
-                        <i class="fas fa-leaf"></i>
-                    </div>
-                    <div class="product-info">
-                        <span class="product-category">中药饮片</span>
-                        <h3>道地药材精选</h3>
-                        <p>精选来自原产地的道地药材，包括人参、当归、黄芪等数百种常用中药饮片。</p>
-                        <a href="products.html" class="btn">查看详情</a>
-                    </div>
-                </div>
-            </div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend data-i18n="idx.fs.compute">算力配置</legend>
+        <div class="ctl">
+          <label for="racks"><span data-i18n="idx.racks">机柜数量</span> <span class="sub" data-i18n="idx.racks.unit">台</span></label>
+          <input id="racks" type="number" min="1" max="2000" step="1" value="16">
         </div>
-    </section>
-    
-    <!-- GMP认证 -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>GMP认证</h2>
-            </div>
-            <div class="gmp-certification">
-                <div class="gmp-badge">
-                    <i class="fas fa-award"></i>
-                </div>
-                <div class="gmp-content">
-                    <h3>药品生产质量管理规范认证</h3>
-                    <p>香港济岁堂中药厂于2010年首批通过香港卫生署GMP认证，2015年通过中国GMP认证，2020年通过欧盟GMP认证。我们严格执行GMP标准，从原料采购、生产加工到成品检验，每个环节都严格把控，确保药品安全有效。</p>
-                    <p>我们的生产车间配备先进的空气净化系统、自动化生产设备和精密检测仪器，确保生产环境符合10万级洁净度要求。所有员工定期接受GMP培训，严格执行标准操作规程(SOP)。</p>
-                    <a href="gmp.html" class="btn">查看认证详情</a>
-                </div>
-            </div>
+        <div class="ctl">
+          <label for="rack_kw"><span data-i18n="idx.rackkw">单柜功率</span> <span class="sub" data-i18n="idx.rackkw.unit">kW / 柜</span></label>
+          <input id="rack_kw" type="number" min="5" max="400" step="5" value="80">
         </div>
-    </section>
-    
-    <!-- 新闻动态 -->
-    <section class="section">
-        <div class="container">
-            <div class="section-title">
-                <h2>新闻动态</h2>
-            </div>
-            <div class="news-grid">
-                <div class="news-card">
-                    <div class="news-image">
-                        <i class="fas fa-newspaper"></i>
-                    </div>
-                    <div class="news-content">
-                        <span class="news-date">2025年7月15日</span>
-                        <h3>济岁堂荣获"香港中药行业杰出企业奖"</h3>
-                        <p>在2025年香港中药行业评选中，济岁堂凭借卓越的产品质量和创新研发能力，荣获"杰出企业奖"。</p>
-                        <a href="news.html" class="btn">阅读更多</a>
-                    </div>
-                </div>
-                
-                <div class="news-card">
-                    <div class="news-image">
-                        <i class="fas fa-flask"></i>
-                    </div>
-                    <div class="news-content">
-                        <span class="news-date">2025年6月28日</span>
-                        <h3>新研发中心正式启用</h3>
-                        <p>济岁堂投资5000万港元建设的新研发中心正式启用，将重点开展中药现代化研究和经典名方二次开发。</p>
-                        <a href="news.html" class="btn">阅读更多</a>
-                    </div>
-                </div>
-                
-                <div class="news-card">
-                    <div class="news-image">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <div class="news-content">
-                        <span class="news-date">2025年5月10日</span>
-                        <h3>与香港大学中医药学院达成战略合作</h3>
-                        <p>济岁堂与香港大学中医药学院签署战略合作协议，双方将在人才培养、科研创新和成果转化等方面开展深度合作。</p>
-                        <a href="news.html" class="btn">阅读更多</a>
-                    </div>
-                </div>
-            </div>
+        <div class="ctl">
+          <label data-i18n="idx.redun">冗余等级</label>
+          <div class="seg" data-seg="redundancy">
+            <button data-v="N+1" class="on">N+1</button>
+            <button data-v="2N">2N</button>
+          </div>
         </div>
-    </section>
-    
-    <!-- 底部 -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h3>关于我们</h3>
-                    <p>香港济岁堂中药厂创立于1910年，是香港历史悠久的中药生产企业。我们秉承传统，结合现代科技，致力于为消费者提供安全、有效、高品质的中药产品。</p>
-                    <a href="about.html" class="btn">了解更多</a>
-                </div>
-                
-                <div class="footer-col">
-                    <h3>快速链接</h3>
-                    <ul>
-                        <li><a href="index.html">首页</a></li>
-                        <li><a href="factory-plan.html">工厂选址</a></li>
-                        <li><a href="products.html">任务解构</a></li>
-                        <li><a href="gmp.html">GMP认证</a></li>
-                        <li><a href="news.html">预算</a></li>
-                        <li><a href="contact.html">联系我们</a></li>
-                    </ul>
-                </div>
-                
-                <div class="footer-col">
-                    <h3>联系方式</h3>
-                    <ul class="contact-list">
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>香港新界元朗工业邨宏利街88号济岁堂大厦</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone"></i>
-                            <span>电话: (852) 1234-5678</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>邮箱: info@jisuitang.hk</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-clock"></i>
-                            <span>工作时间: 周一至周五 9:00-18:00</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="copyright">
-                <p>© 2025 香港济岁堂中药厂 版权所有 | 香港卫生署GMP认证企业 | 注册编号: HK-2025-GMP-00128</p>
-            </div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend data-i18n="idx.fs.server">服务器组装定制</legend>
+        <div class="ctl">
+          <label data-i18n="idx.svc">是否需要整机定制</label>
+          <div class="seg" data-seg="svc">
+            <button data-v="yes" class="on" data-i18n="idx.svc.yes">需要</button>
+            <button data-v="no" data-i18n="idx.svc.no">自备整机</button>
+          </div>
         </div>
-    </footer>
-    
-    <script>
-        // 轮播图功能
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const indicators = document.querySelectorAll('.slide-indicator');
-        const totalSlides = slides.length;
-        
-        function showSlide(index) {
-            // 隐藏所有幻灯片
-            document.querySelector('.slides').style.transform = `translateX(-${index * 100}%)`;
-            
-            // 更新指示器
-            indicators.forEach((indicator, i) => {
-                if (i === index) {
-                    indicator.classList.add('active');
-                } else {
-                    indicator.classList.remove('active');
-                }
-            });
-            
-            currentSlide = index;
-        }
-        
-        // 添加指示器点击事件
-        indicators.forEach((indicator, index) => {
-            indicator.addEventListener('click', () => {
-                showSlide(index);
-            });
-        });
-        
-        // 自动轮播
-        setInterval(() => {
-            currentSlide = (currentSlide + 1) % totalSlides;
-            showSlide(currentSlide);
-        }, 5000);
-        
-        // 导航滚动效果
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                window.scrollTo({
-                    top: targetElement.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            });
-        });
-    </script>
+        <div class="svc-only">
+          <div class="ctl">
+            <label for="gpu" data-i18n="idx.gpu">GPU 平台</label>
+            <select id="gpu">
+              <option value="rtx3090">RTX 3090 · 350 W / 24 GB</option>
+              <option value="rtx4090">RTX 4090 · 450 W / 24 GB</option>
+              <option value="rtx5080">RTX 5080 · 360 W / 16 GB</option>
+              <option value="rtx5090">RTX 5090 · 575 W / 32 GB</option>
+              <option value="a100">A100 80GB · 400 W</option>
+              <option value="l40s">L40S 48GB · 350 W</option>
+              <option value="pro6000">RTX PRO 6000 96GB · 600 W</option>
+              <option value="h100">H100 80GB · 700 W</option>
+              <option value="h200">H200 141GB · 700 W</option>
+              <option value="b200" selected>B200 192GB · 1000 W</option>
+              <option value="b300">B300 288GB · 1100 W</option>
+              <option value="domestic">国产加速卡 · 400 W</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="gpus_per_node"><span data-i18n="idx.gpus">每节点 GPU 数</span> <span class="sub" data-i18n="idx.gpus.unit">卡</span></label>
+            <input id="gpus_per_node" type="number" min="1" max="16" step="1" value="8">
+          </div>
+          <div class="ctl">
+            <label for="mem_gb"><span data-i18n="idx.mem">内存</span> <span class="sub" data-i18n="idx.mem.unit">GB / 节点</span></label>
+            <input id="mem_gb" type="number" min="64" max="8192" step="64" value="1024">
+          </div>
+          <div class="ctl">
+            <label for="nvme_tb"><span data-i18n="idx.nvme">本地存储</span> <span class="sub" data-i18n="idx.nvme.unit">TB / 节点</span></label>
+            <input id="nvme_tb" type="number" min="1" max="256" step="1" value="8">
+          </div>
+          <div class="ctl">
+            <label for="nic" data-i18n="idx.nic">网络</label>
+            <select id="nic">
+              <option value="400g_ib" selected data-i18n="idx.nic.400">400G IB / 节点 1 张</option>
+              <option value="800g_ib" data-i18n="idx.nic.800">800G IB / 节点 1 张</option>
+              <option value="100g_eth" data-i18n="idx.nic.100">100G 以太网 / 节点 1 张</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label for="chassis" data-i18n="idx.chassis">机箱形态</label>
+            <select id="chassis">
+              <option value="2U" data-i18n="idx.chassis.2u">2U 机架式</option>
+              <option value="4U" selected data-i18n="idx.chassis.4u">4U 机架式</option>
+              <option value="8U" data-i18n="idx.chassis.8u">8U 机架式</option>
+            </select>
+          </div>
+          <div class="ctl">
+            <label data-i18n="idx.assemble">组装与交付</label>
+            <div class="seg" data-seg="site">
+              <button data-v="factory" class="on" data-i18n="idx.assemble.factory">工厂预装</button>
+              <button data-v="onsite" data-i18n="idx.assemble.onsite">现场组装</button>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs svc-only">
+        <legend data-i18n="idx.fs.price">零件单价（元）</legend>
+        <p class="hint" style="margin:-4px 0 10px" data-i18n="idx.priceHint">默认是示例价，请替换成你手上的实际报价。改完成本与性价比会立即重算。</p>
+        <div class="ctl">
+          <label for="p_gpu" data-i18n="idx.p.gpu">GPU 单卡</label>
+          <input id="p_gpu" type="number" min="0" step="500" value="400000">
+        </div>
+        <div class="ctl">
+          <label for="p_board"><span data-i18n="idx.p.board">主板 + CPU</span> <span class="sub" data-i18n="idx.p.perNode">元 / 节点</span></label>
+          <input id="p_board" type="number" min="0" step="1000" value="30000">
+        </div>
+        <div class="ctl">
+          <label for="p_mem"><span data-i18n="idx.p.mem">内存</span> <span class="sub" data-i18n="idx.p.mem.unit">元 / 64 GB 条</span></label>
+          <input id="p_mem" type="number" min="0" step="100" value="2000">
+        </div>
+        <div class="ctl">
+          <label for="p_nvme"><span data-i18n="idx.p.nvme">NVMe</span> <span class="sub" data-i18n="idx.p.nvme.unit">元 / 3.84 TB 块</span></label>
+          <input id="p_nvme" type="number" min="0" step="100" value="3000">
+        </div>
+        <div class="ctl">
+          <label for="p_psu"><span data-i18n="idx.p.psu">电源</span> <span class="sub" data-i18n="idx.p.perNode">元 / 节点</span></label>
+          <input id="p_psu" type="number" min="0" step="500" value="8000">
+        </div>
+        <div class="ctl">
+          <label for="p_chassis"><span data-i18n="idx.p.chassis">机箱 + 结构件</span> <span class="sub" data-i18n="idx.p.perNode">元 / 节点</span></label>
+          <input id="p_chassis" type="number" min="0" step="500" value="6000">
+        </div>
+        <div class="ctl">
+          <label for="p_nic"><span data-i18n="idx.p.nic">网卡 / DPU</span> <span class="sub" data-i18n="idx.p.perNode">元 / 节点</span></label>
+          <input id="p_nic" type="number" min="0" step="500" value="15000">
+        </div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend data-i18n="idx.fs.liquid">液冷参数</legend>
+        <div class="ctl">
+          <label for="route" data-i18n="idx.route">技术路线</label>
+          <select id="route">
+            <option value="auto" selected data-i18n="idx.route.auto">自动推荐</option>
+            <option value="dtc" data-i18n="idx.route.dtc">冷板式</option>
+            <option value="imm" data-i18n="idx.route.imm">浸没式</option>
+            <option value="hybrid" data-i18n="idx.route.hybrid">风液混合</option>
+          </select>
+        </div>
+        <div class="ctl">
+          <label for="supply_t"><span data-i18n="idx.supplyT">供液温度</span> <span class="sub" data-i18n="idx.supplyT.unit">°C</span></label>
+          <input id="supply_t" type="number" min="10" max="60" step="1" value="40">
+        </div>
+        <div class="ctl">
+          <label for="delta_t"><span data-i18n="idx.deltaT">供回液温差 ΔT</span> <span class="sub" data-i18n="idx.deltaT.unit">K</span></label>
+          <input id="delta_t" type="number" min="2" max="15" step="0.5" value="6">
+        </div>
+        <div class="ctl">
+          <label for="primary" data-i18n="idx.primary">一次侧形式</label>
+          <select id="primary">
+            <option value="drycooler" selected data-i18n="idx.primary.dry">干冷器（闭式，耗水低）</option>
+            <option value="coolingtower" data-i18n="idx.primary.tower">冷却塔（开式，效率高）</option>
+            <option value="chiller" data-i18n="idx.primary.chiller">冷水机组（可低于露点）</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="fs">
+        <legend data-i18n="idx.fs.econ">经济性参数</legend>
+        <div class="ctl">
+          <label for="power_price"><span data-i18n="idx.price">电价</span> <span class="sub" data-i18n="idx.price.unit">元 / kWh</span></label>
+          <input id="power_price" type="number" min="0.1" max="3" step="0.05" value="0.7">
+        </div>
+        <div class="ctl">
+          <label for="hours"><span data-i18n="idx.hours">年运行小时</span> <span class="sub" data-i18n="idx.hours.unit">h</span></label>
+          <input id="hours" type="number" min="1000" max="8760" step="100" value="8000">
+        </div>
+        <div class="ctl">
+          <label for="pue_target" data-i18n="idx.pue">目标 PUE</label>
+          <input id="pue_target" type="number" min="1.05" max="2" step="0.01" value="1.25">
+        </div>
+      </fieldset>
+
+      <div class="sim-actions">
+        <button class="btn btn--ghost" id="btn-reset" data-i18n="idx.btn.reset">恢复默认</button>
+        <button class="btn btn--primary" id="btn-print" data-i18n="idx.btn.print">导出 / 打印</button>
+        <button class="btn btn--ghost" id="btn-copy" style="grid-column:1 / -1" data-i18n="idx.btn.copy">复制方案摘要</button>
+      </div>
+    </aside>
+
+    <!-- ================= 结果区 ================= -->
+    <main class="sim-out" id="result-area">
+
+      <div class="out-card">
+        <h3><span class="n">1</span><span data-i18n="idx.card1">关键指标</span></h3>
+        <div class="kpis" id="kpis"></div>
+      </div>
+
+      <div class="out-card">
+        <h3><span class="n">2</span><span data-i18n="idx.card2">推荐技术路线</span></h3>
+        <div id="rec"></div>
+      </div>
+
+      <div class="out-card">
+        <h3><span class="n">3</span><span data-i18n="idx.card3">关键参数</span></h3>
+        <div id="params"></div>
+      </div>
+
+      <div class="out-card" id="server-card">
+        <h3><span class="n">4</span><span data-i18n="idx.card4">服务器组装定制</span></h3>
+        <div id="server"></div>
+      </div>
+
+      <div class="out-card">
+        <h3><span class="n">5</span><span data-i18n="idx.card5">主要设备清单</span></h3>
+        <div id="bom"></div>
+      </div>
+
+      <div class="out-card">
+        <h3><span class="n">6</span><span data-i18n="idx.card6">实施分期建议</span></h3>
+        <div id="phase"></div>
+      </div>
+
+      <div class="out-card" id="warns-card" style="display:none">
+        <h3><span class="n">!</span><span data-i18n="idx.card7">需要留意的约束</span></h3>
+        <div id="warns"></div>
+      </div>
+
+      <div class="out-card">
+        <h3><span class="n">7</span><span data-i18n="idx.card8">下一步需要你提供的资料</span></h3>
+        <div id="needs"></div>
+      </div>
+
+      <div class="out-card">
+        <h3><span class="n">8</span><span data-i18n="idx.card9">附：多平台方案对比（3090 → B300）</span></h3>
+        <p class="why" style="font-size:13px;color:var(--muted);margin:0 0 12px" data-i18n="idx.cmpHint">保持机柜数、单柜功率、机箱形态、内存与存储配置不变，只替换 GPU 平台。用来快速判断「同样的电和机柜，换成另一种卡划不划算」。</p>
+        <div id="compare"></div>
+      </div>
+
+      <div class="disclaimer">
+        <span data-i18n="idx.disclaimer">关于这份结果：工具基于工程经验系数做参数化推算（CDU 按标准容量档位选型、流量按水当量比热计算、管径按 1.8 m/s 经济流速、造价按每 kW 区间估算）。它是用来快速对齐方案的讨论框架，不能替代正式设计——实际选型还需现场勘测、设备规格书与当地规范。计算口径见</span>
+        <a href="method.html" data-i18n="nav.method">计算口径</a>。
+      </div>
+
+    </main>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="color:#fff;margin-bottom:14px">
+          <span class="mark">LC</span>
+          <span><span>Liquid Cooling Sizer</span><small>液冷方案仿真器</small></span>
+        </a>
+        <p style="max-width:34em" data-i18n="foot.desc">一个参数化的液冷方案框架生成工具。</p>
+        <div class="foot-qr">
+          <img src="assets/img/whatsapp-qr.png" alt="WhatsApp QR code" width="104" height="104" loading="lazy">
+          <div class="foot-qr-txt">
+            <strong data-i18n="foot.qr">WhatsApp 扫码联系</strong>
+            <span data-i18n="foot.qrTip">用手机相机或 WhatsApp 扫码，直接发起对话</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 data-i18n="foot.nav">导航</h4>
+        <ul style="list-style:none;padding:0">
+          <li><a href="index.html" data-i18n="nav.sim">仿真器</a></li>
+          <li><a href="solutions.html" data-i18n="nav.routes">技术路线</a></li>
+          <li><a href="products.html" data-i18n="nav.equip">设备参考</a></li>
+          <li><a href="method.html" data-i18n="nav.method">计算口径</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot.includes">计算结果包含</h4>
+        <ul style="list-style:none;padding:0">
+          <li data-i18n="foot.inc1">技术路线与判定依据</li>
+          <li data-i18n="foot.inc2">CDU 规格与数量</li>
+          <li data-i18n="foot.inc3">流量、管径与末端数量</li>
+          <li data-i18n="foot.inc4">成本与算力性价比</li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot.usage">使用说明</h4>
+        <ul style="list-style:none;padding:0">
+          <li data-i18n="foot.use1">结果实时更新</li>
+          <li data-i18n="foot.use2">可一键导出 / 打印</li>
+          <li data-i18n="foot.use3">中英文切换</li>
+          <li data-i18n="foot.use4">输出为估算，非正式设计</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Liquid Cooling Sizer</span>
+      <span data-i18n="foot.note">参数与系数为工程经验值，正式项目以现场勘测与设备规格书为准。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/sim.js"></script>
 </body>
 </html>

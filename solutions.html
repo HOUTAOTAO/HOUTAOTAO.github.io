@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术路线 · 冷板 / 浸没 / 风液混合 / 预制舱 | 液冷方案仿真器</title>
+<meta name="description" content="冷板式液冷、浸没式液冷、风液混合改造与预制液冷算力舱四条技术路线的适用边界与关键参数。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="container">
+    <div class="note" data-lang-show="en" style="margin-bottom:28px">
+      This reference page is currently Chinese only. The simulator and navigation are bilingual —
+      <a href="index.html">open the sizer</a> for the English workflow.
+    </div>
+  <span data-i18n="top.left">液冷方案仿真器 · 参数化方案框架生成</span>
+  <span data-i18n="top.right">输出为工程估算，非正式设计</span>
+</div></div>
+
+<header class="nav"><div class="container">
+  <a class="brand" href="index.html">
+    <span class="mark">LC</span>
+    <span><span>液冷方案仿真器</span><small>LIQUID COOLING SIZER</small></span>
+  </a>
+  <nav class="navlinks">
+    <a href="index.html" data-i18n="nav.sim">仿真器</a>
+    <a href="solutions.html" data-i18n="nav.routes">技术路线</a>
+    <a href="products.html" data-i18n="nav.equip">设备参考</a>
+    <a href="method.html" data-i18n="nav.method">计算口径</a>
+  </nav>
+  <div class="nav-right">
+    <div class="lang">
+      <button data-lang-btn="zh" class="on">中文</button>
+      <button data-lang-btn="en">EN</button>
+    </div>
+    <a class="btn btn--primary" href="index.html" data-i18n="nav.start">开始仿真</a>
+    <button class="burger" aria-label="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<section class="section section--alt" style="padding-bottom:34px">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:0">
+      <div class="eyebrow">技术路线</div>
+      <h1 style="font-size:clamp(1.9rem,3.6vw,2.7rem)">按功率密度选路线，而不是按习惯选</h1>
+      <p>冷板、浸没、风液混合、预制舱——四条路线各有适用边界。选哪条取决于你的热负荷、场地条件和改造难度，而不是偏好。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+
+    <!-- 冷板 -->
+    <div class="sol" id="dtc">
+      <div>
+        <span class="tag">主流路线 · 单柜 ≤130 kW</span>
+        <h3>冷板式液冷</h3>
+        <p>冷板贴合 CPU/GPU，冷却液在闭环内循环带走大部分热量，其余由机房空调承担。产业化最成熟、改造成本最低，适合绝大多数新建与改造项目。</p>
+        <div class="spec-mini">
+          <div><span>单柜散热能力</span><b>≤130 kW</b></div>
+          <div><span>换热介质</span><b>去离子水 / 乙二醇</b></div>
+          <div><span>典型场景</span><b>智算中心、HPC、企业机房</b></div>
+          <div><span>改造难度</span><b>低，可分期实施</b></div>
+        </div>
+      </div>
+      <div class="sol-media"><img src="assets/img/cold-plate.svg" alt="cold plate cross section" width="560" height="360"></div>
+    </div>
+
+    <!-- 浸没 -->
+    <div class="sol rev" id="imm">
+      <div>
+        <span class="tag">超高密度 · 单柜 ≥150 kW</span>
+        <h3>浸没式液冷</h3>
+        <p>服务器整机浸入绝缘冷却液，取消风扇与冷板，换热路径最短。适合超高密度集群、边缘算力节点以及对噪音与粉尘敏感的场景。</p>
+        <div class="spec-mini">
+          <div><span>单柜散热能力</span><b>≥150 kW</b></div>
+          <div><span>换热介质</span><b>单相 / 相变绝缘液</b></div>
+          <div><span>典型场景</span><b>超高密度训练集群、边缘节点</b></div>
+          <div><span>运维要求</span><b>需专用运维流程</b></div>
+        </div>
+      </div>
+      <div class="sol-media">
+        <div class="card" style="background:linear-gradient(160deg,#0C2138,#071527);border-color:#1E3A5F">
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;min-height:190px">
+            <div style="height:80px;background:#12405F;border-radius:6px"></div>
+            <div style="height:120px;background:#155278;border-radius:6px"></div>
+            <div style="height:160px;background:#1A6A96;border-radius:6px"></div>
+            <div style="height:110px;background:#155278;border-radius:6px"></div>
+          </div>
+          <div style="height:16px;margin-top:10px;background:linear-gradient(90deg,#22D3EE55,#2563EB55);border-radius:4px"></div>
+          <p style="color:#8FA3BA;font-size:12.5px;font-family:monospace;margin:10px 0 0">tank · dielectric fluid · no fans</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 风液混合 -->
+    <div class="sol" id="hybrid">
+      <div>
+        <span class="tag">存量改造</span>
+        <h3>风液混合改造</h3>
+        <p>存量机房上不了新 GPU，往往不是没有电，而是没有风。风液混合机柜保留原有空调与配电，只替换末端，用液冷承接新增的高功耗设备。</p>
+        <div class="spec-mini">
+          <div><span>适用对象</span><b>既有风冷机房</b></div>
+          <div><span>改造范围</span><b>末端机柜 + 二次侧管路</b></div>
+          <div><span>停机时间</span><b>可做到不停机切换</b></div>
+          <div><span>可分期</span><b>支持按机柜分批</b></div>
+        </div>
+      </div>
+      <div class="sol-media"><img src="assets/img/manifold.svg" alt="manifold and quick disconnects" width="560" height="320"></div>
+    </div>
+
+    <!-- 预制舱 -->
+    <div class="sol rev" id="pod">
+      <div>
+        <span class="tag">快速上线</span>
+        <h3>预制液冷算力舱</h3>
+        <p>把机柜、CDU、供配电、消防、环控、漏液监测与运维平台在工厂装好、调试完，运抵现场只接水电。土建可以不做，交付周期按周算。</p>
+        <div class="spec-mini">
+          <div><span>集成内容</span><b>机柜 / CDU / 配电 / 消防 / 环控 / 监控</b></div>
+          <div><span>现场工作量</span><b>接水、接电、调试</b></div>
+          <div><span>扩容方式</span><b>按舱复制扩容</b></div>
+          <div><span>适用场景</span><b>临时算力、边缘节点、快速扩容</b></div>
+        </div>
+      </div>
+      <div class="sol-media"><img src="assets/img/pod.svg" alt="prefabricated liquid cooled pod" width="640" height="340"></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="cta-band reveal" style="background:linear-gradient(135deg,#0A2542,#071527)">
+      <div>
+        <h2>不确定该选哪条路线？</h2>
+        <p>把单柜功率、机柜数量和场地条件填进仿真器，工具会直接给出推荐路线和判定依据。</p>
+      </div>
+      <a class="btn btn--primary" href="index.html">用仿真器算一版</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" style="color:#fff;margin-bottom:14px">
+          <span class="mark">LC</span>
+          <span><span>液冷方案仿真器</span><small>LIQUID COOLING SIZER</small></span>
+        </a>
+        <p style="max-width:34em">一个参数化的液冷方案框架生成工具。输入机柜功率与场地条件，输出技术路线、系统配置、设备清单与分期建议，用于售前沟通与方案讨论。</p>
+        <div class="foot-qr">
+          <img src="assets/img/whatsapp-qr.png" alt="WhatsApp QR code" width="104" height="104" loading="lazy">
+          <div class="foot-qr-txt">
+            <strong data-i18n="foot.qr">WhatsApp 扫码联系</strong>
+            <span data-i18n="foot.qrTip">用手机相机或 WhatsApp 扫码，直接发起对话</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>导航</h4>
+        <ul style="list-style:none;padding:0">
+          <li><a href="index.html">仿真器</a></li>
+          <li><a href="solutions.html">技术路线</a></li>
+          <li><a href="products.html">设备参考</a></li>
+          <li><a href="method.html">计算口径</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>计算结果包含</h4>
+        <ul style="list-style:none;padding:0">
+          <li>技术路线与判定依据</li>
+          <li>CDU 规格与数量</li>
+          <li>流量、管径与末端数量</li>
+          <li>设备清单与分期计划</li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用说明</h4>
+        <ul style="list-style:none;padding:0">
+          <li>结果实时更新</li>
+          <li>可一键导出 / 打印</li>
+          <li>默认值为示例数据</li>
+          <li>输出为估算，非正式设计</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> 液冷方案仿真器 · 本地演示版</span>
+      <span>参数与系数为工程经验值，正式项目以现场勘测与设备规格书为准。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
