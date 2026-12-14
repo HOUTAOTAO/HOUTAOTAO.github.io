@@ -712,7 +712,18 @@
     applyI18n();
   }
 
+  /* 供其它字典文件扩展用（如 i18n-doc.js） */
+  function extend(extra) {
+    if (!extra) return;
+    Object.keys(extra).forEach(function (l) {
+      if (!DICT[l]) DICT[l] = {};
+      Object.keys(extra[l]).forEach(function (k) { DICT[l][k] = extra[l][k]; });
+    });
+    applyI18n();
+  }
+
   window.LC = {
+    extend: extend,
     t: t,
     setLang: setLang,
     getLang: getLang,
